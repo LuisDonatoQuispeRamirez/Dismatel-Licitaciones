@@ -1,0 +1,42 @@
+"""Punto de entrada de la API."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import (
+    APP_DESCRIPCION,
+    APP_NOMBRE,
+    APP_VERSION,
+    ORIGENES_PERMITIDOS,
+)
+from app.routers import licitaciones
+
+app = FastAPI(
+    title=APP_NOMBRE,
+    version=APP_VERSION,
+    description=APP_DESCRIPCION,
+)
+
+# CORS: permite que el frontend (otro puerto) consulte esta API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ORIGENES_PERMITIDOS,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(licitaciones.router)
+
+
+@app.get("/", tags=["Sistema"])
+def raiz():
+    return {
+        "mensaje": "API de Gestión de Licitaciones - Nextdata Ltda.",
+        "documentacion": "/docs",
+    }
+
+
+@app.get("/api/salud", tags=["Sistema"])
+def salud():
+    """Verifica que el servidor está funcionando."""
+    return {"estado": "ok", "servicio": APP_NOMBRE, "version": APP_VERSION}

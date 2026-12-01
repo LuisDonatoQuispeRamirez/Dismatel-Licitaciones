@@ -1,0 +1,15 @@
+"""Configuración general de la API."""
+
+APP_NOMBRE = "API de Gestión de Licitaciones - Nextdata Ltda."
+APP_VERSION = "0.1.0"
+APP_DESCRIPCION = (
+    "Prototipo para la automatización de la gestión de licitaciones "
+    "públicas y el seguimiento precontractual (SICOES / D.S. 0181). "
+    "Datos ficticios con fines académicos."
+)
+
+# Orígenes del frontend (Vite usa el puerto 5173) autorizados a consumir la API
+ORIGENES_PERMITIDOS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
