@@ -9,7 +9,7 @@ from app.config import (
     APP_VERSION,
     ORIGENES_PERMITIDOS,
 )
-from app.routers import dbc, licitaciones, reglas
+from app.routers import dbc, licitaciones, reglas, trazabilidad
 
 app = FastAPI(
     title=APP_NOMBRE,
@@ -28,6 +28,7 @@ app.add_middleware(
 app.include_router(licitaciones.router)
 app.include_router(dbc.router)
 app.include_router(reglas.router)
+app.include_router(trazabilidad.router)
 
 
 @app.get("/", tags=["Sistema"])

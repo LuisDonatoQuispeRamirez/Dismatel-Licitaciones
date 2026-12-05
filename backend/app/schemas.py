@@ -77,3 +77,35 @@ class Alerta(BaseModel):
     codigo: str
     titulo: str
     detalle: str
+
+
+class EventoHistorial(BaseModel):
+    fecha: str  # "2026-12-05 09:30"
+    tipo: Literal["registro", "etapa", "etiqueta"]
+    descripcion: str
+    de_etapa: str | None = None
+    a_etapa: str | None = None
+    comentario: str | None = None
+    responsable: str
+
+
+class CambioEtapa(BaseModel):
+    etapa_nueva: str
+    comentario: str = Field(min_length=5, max_length=300)
+    vendedor: str | None = Field(default=None, max_length=80)
+    prioridad: int | None = Field(default=None, ge=1, le=3)
+
+
+class CambioEtiqueta(BaseModel):
+    accion: Literal["agregar", "retirar"]
+    etiqueta: str
+
+
+class DetalleLicitacion(BaseModel):
+    licitacion: Licitacion
+    historial: list[EventoHistorial]
+    garantias: Garantias
+    alertas: list[Alerta]
+    etapa_anterior: str | None = None
+    etapa_siguiente: str | None = None
+    etiquetas_disponibles: list[str]

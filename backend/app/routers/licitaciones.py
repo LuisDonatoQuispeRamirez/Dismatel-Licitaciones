@@ -4,7 +4,9 @@ import re
 
 from fastapi import APIRouter, HTTPException
 
-from app.datos_demo import ETAPAS, LICITACIONES
+from datetime import datetime
+
+from app.datos_demo import ETAPAS, HISTORIAL, LICITACIONES
 from app.schemas import Etapa, Licitacion, LicitacionNueva
 
 router = APIRouter(prefix="/api", tags=["Licitaciones"])
@@ -55,4 +57,17 @@ def registrar_licitacion(datos: LicitacionNueva):
         "etiquetas": [],
     }
     LICITACIONES.insert(0, nueva)
+    HISTORIAL[nueva["id"]] = [
+        {
+            "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "tipo": "registro",
+            "descripcion": "Registro de la oportunidad",
+            "de_etapa": None,
+            "a_etapa": "Nuevo",
+            "comentario": f"Registrada desde el DBC adjunto: {datos.documento}"
+            if datos.documento
+            else "Registro manual de la oportunidad.",
+            "responsable": "Ejecutivo de Ventas",
+        }
+    ]
     return nueva
