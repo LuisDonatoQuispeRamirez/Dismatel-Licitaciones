@@ -1,6 +1,6 @@
 """Configuración general de la API."""
 
-APP_NOMBRE = "API de Gestión de Licitaciones - Nextdata Ltda."
+APP_NOMBRE = "API de Gestión de Licitaciones - Dismatel Bolivia S.R.L."
 APP_VERSION = "0.1.0"
 APP_DESCRIPCION = (
     "Prototipo para la automatización de la gestión de licitaciones "
