@@ -1,22 +1,22 @@
-"""Endpoints de licitaciones (solo lectura en el Bloque 1)."""
+"""Endpoints de licitaciones (solo lectura en el Bloque 2)."""
 
 from fastapi import APIRouter, HTTPException
 
 from app.datos_demo import ETAPAS, LICITACIONES
-from app.schemas import Licitacion
+from app.schemas import Etapa, Licitacion
 
 router = APIRouter(prefix="/api", tags=["Licitaciones"])
 
 
-@router.get("/etapas", response_model=list[str])
+@router.get("/etapas", response_model=list[Etapa])
 def listar_etapas():
-    """Devuelve las etapas precontractuales disponibles."""
+    """Devuelve las 9 etapas oficiales del flujo de Nextdata Ltda."""
     return ETAPAS
 
 
 @router.get("/licitaciones", response_model=list[Licitacion])
 def listar_licitaciones():
-    """Devuelve todas las licitaciones (datos ficticios)."""
+    """Devuelve todas las licitaciones."""
     return LICITACIONES
 
 
