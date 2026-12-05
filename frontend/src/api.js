@@ -39,3 +39,8 @@ export const registrarLicitacion = (datos) =>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(datos),
   })
+
+
+export const obtenerAlertas = (hoy) => pedir(`/alertas?hoy=${hoy}`)
+
+export const obtenerGarantias = (monto, tipo) => pedir(`/reglas/garantias?monto=${monto}&tipo=${tipo}`)

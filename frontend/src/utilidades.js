@@ -21,3 +21,11 @@ export const ESTILO_ETAPA = {
   'Cobranza': 'bg-orange-100 text-orange-700',
   'Cerrado': 'bg-zinc-200 text-zinc-700',
 }
+
+
+// Estilos de las alertas según su severidad
+export const ESTILO_SEVERIDAD = {
+  critica: { caja: 'border-red-200 bg-red-50', etiqueta: 'bg-red-600 text-white', texto: 'Crítica' },
+  advertencia: { caja: 'border-amber-200 bg-amber-50', etiqueta: 'bg-amber-500 text-white', texto: 'Advertencia' },
+  info: { caja: 'border-sky-200 bg-sky-50', etiqueta: 'bg-sky-600 text-white', texto: 'Info' },
+}
