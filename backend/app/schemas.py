@@ -57,3 +57,23 @@ class ResultadoOCR(BaseModel):
     texto_reconocido: list[str]
     campos: list[CampoExtraido]
     datos: LicitacionNueva
+
+
+class Garantias(BaseModel):
+    monto_base: float
+    porcentaje_seriedad: float
+    seriedad: float
+    porcentaje_cumplimiento: float
+    cumplimiento: float
+    total: float
+    exigidas_por_defecto: bool
+    nota: str
+
+
+class Alerta(BaseModel):
+    licitacion_id: int
+    cuce: str
+    severidad: Literal["critica", "advertencia", "info"]
+    codigo: str
+    titulo: str
+    detalle: str

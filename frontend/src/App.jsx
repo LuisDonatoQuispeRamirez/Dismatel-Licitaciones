@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { obtenerEtapas, obtenerLicitaciones } from './api'
+import { obtenerAlertas, obtenerEtapas, obtenerLicitaciones } from './api'
 import ResumenEtapas from './componentes/ResumenEtapas'
 import FiltrosTabla from './componentes/FiltrosTabla'
 import TablaLicitaciones from './componentes/TablaLicitaciones'
 import IngestaDBC from './componentes/IngestaDBC'
+import PanelAlertas from './componentes/PanelAlertas'
+import VistaReglas from './componentes/VistaReglas'
 
 const FILTROS_INICIALES = { busqueda: '', etapa: 'Todas', tipo: 'Todos', orden: 'defecto' }
 
@@ -22,6 +24,8 @@ export default function App() {
   const [error, setError] = useState('')
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
   const [aviso, setAviso] = useState('')
+  const [alertas, setAlertas] = useState([])
+  const [fechaRef, setFechaRef] = useState(() => new Date().toLocaleDateString('en-CA'))
 
   // Al abrir la página, pide los datos a la API
   useEffect(() => {
@@ -35,6 +39,14 @@ export default function App() {
       )
       .finally(() => setCargando(false))
   }, [])
+  
+  // Las alertas se recalculan al cambiar la fecha de referencia o las licitaciones
+  useEffect(() => {
+    if (!fechaRef || error) return
+    obtenerAlertas(fechaRef)
+      .then(setAlertas)
+      .catch(() => setAlertas([]))
+  }, [fechaRef, licitaciones, error])
 
   const cambiarFiltro = (campo, valor) => setFiltros((previo) => ({ ...previo, [campo]: valor }))
 
@@ -78,6 +90,9 @@ export default function App() {
             <button className={claseTab(vista === 'dbc')} onClick={() => setVista('dbc')}>
               Cargar DBC (OCR)
             </button>
+            <button className={claseTab(vista === 'reglas')} onClick={() => setVista('reglas')}>
+              Motor de reglas
+            </button>
           </nav>
         </div>
       </header>
@@ -89,6 +104,7 @@ export default function App() {
 
         {!cargando && !error && vista === 'dashboard' && (
           <>
+            <PanelAlertas alertas={alertas} fechaRef={fechaRef} onCambiarFecha={setFechaRef} />
             <ResumenEtapas
               etapas={etapas}
               licitaciones={licitaciones}
@@ -106,6 +122,8 @@ export default function App() {
         )}
 
         {!cargando && !error && vista === 'dbc' && <IngestaDBC onRegistrada={alRegistrar} />}
+
+        {!cargando && !error && vista === 'reglas' && <VistaReglas licitaciones={licitaciones} alertas={alertas} />}
       </main>
 
       {aviso && (
