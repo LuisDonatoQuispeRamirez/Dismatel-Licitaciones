@@ -9,7 +9,7 @@ from app.config import (
     APP_VERSION,
     ORIGENES_PERMITIDOS,
 )
-from app.routers import licitaciones
+from app.routers import dbc, licitaciones
 
 app = FastAPI(
     title=APP_NOMBRE,
@@ -26,14 +26,12 @@ app.add_middleware(
 )
 
 app.include_router(licitaciones.router)
+app.include_router(dbc.router)
 
 
 @app.get("/", tags=["Sistema"])
 def raiz():
-    return {
-        "mensaje": "API de Gestión de Licitaciones - Nextdata Ltda.",
-        "documentacion": "/docs",
-    }
+    return {"mensaje": APP_NOMBRE, "documentacion": "/docs"}
 
 
 @app.get("/api/salud", tags=["Sistema"])

@@ -1,7 +1,7 @@
 """Configuración general de la API."""
 
 APP_NOMBRE = "API de Gestión de Licitaciones - Dismatel Bolivia S.R.L."
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.3.0"
 APP_DESCRIPCION = (
     "Prototipo para la automatización de la gestión de licitaciones "
     "públicas y el seguimiento precontractual (SICOES / D.S. 0181). "
@@ -13,3 +13,6 @@ ORIGENES_PERMITIDOS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+# Tamaño máximo permitido para los DBC subidos
+TAMANO_MAXIMO_MB = 10
