@@ -91,7 +91,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <BarraSuperior onAbrirMenu={() => setMenuAbierto(true)} />
+      <BarraSuperior
+        onAbrirMenu={() => setMenuAbierto(true)}
+        mostrarCampana={listo && vista === 'dashboard'}
+        alertasVisibles={alertasVisibles}
+        totalAlertas={alertas.length}
+        hayCriticas={alertas.some((a) => a.severidad === 'critica')}
+        onAlternarAlertas={() => setAlertasVisibles((v) => !v)}
+      />
       <MenuLateral
         abierto={menuAbierto}
         vistaActual={vista}
@@ -117,16 +124,6 @@ export default function App() {
         {listo && vista === 'dashboard' && (
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
             <div className="min-w-0 flex-1">
-              {!alertasVisibles && (
-                <div className="mb-3 flex justify-end">
-                  <button
-                    onClick={() => setAlertasVisibles(true)}
-                    className="rounded-lg border border-marca-600 px-3 py-1.5 text-xs font-semibold text-marca-700 hover:bg-marca-50"
-                  >
-                    Mostrar alertas ({alertas.length})
-                  </button>
-                </div>
-              )}
               <FiltrosTabla
                 filtros={filtros}
                 etapas={etapas}
