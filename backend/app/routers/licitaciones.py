@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api", tags=["Licitaciones"])
 
 @router.get("/etapas", response_model=list[Etapa])
 def listar_etapas():
-    """Devuelve las 9 etapas oficiales del flujo de Nextdata Ltda."""
+    """Devuelve las 9 etapas oficiales del flujo de Dismatel Bolivia S.R.L."""
     return ETAPAS
 
 
