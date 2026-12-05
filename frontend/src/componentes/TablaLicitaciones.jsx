@@ -25,7 +25,7 @@ export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral, 
       </p>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1150px] text-left text-sm">
+        <table className="w-full min-w-[960px] text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
               <th className="py-3 pr-3">CUCE / Código</th>
