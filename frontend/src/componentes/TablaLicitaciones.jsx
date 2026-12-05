@@ -13,7 +13,7 @@ function Estrellas({ valor }) {
   )
 }
 
-export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral }) {
+export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral, onVerDetalle }) {
   const descripcion = Object.fromEntries(etapas.map((e) => [e.nombre, e.descripcion]))
   const montoTotal = licitaciones.reduce((suma, l) => suma + l.monto_referencial, 0)
 
@@ -87,9 +87,8 @@ export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral }
                 </td>
                 <td className="py-3">
                   <button
-                    disabled
-                    title="Disponible en el Bloque 5"
-                    className="cursor-not-allowed whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-400"
+                    onClick={() => onVerDetalle(l.id)}
+                    className="whitespace-nowrap rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
                   >
                     Ver detalle
                   </button>
