@@ -3,7 +3,7 @@
 APP_NOMBRE = "API de Gestión de Licitaciones - Dismatel Bolivia S.R.L."
 APP_VERSION = "0.3.0"
 APP_DESCRIPCION = (
-    "Prototipo (MPV) para la automatización de la gestión de licitaciones "
+    "Prototipo para la automatización de la gestión de licitaciones "
     "públicas y el seguimiento precontractual (SICOES / D.S. 0181). "
     "Datos ficticios con fines académicos."
 )
