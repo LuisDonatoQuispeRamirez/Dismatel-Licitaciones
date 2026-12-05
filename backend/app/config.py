@@ -16,3 +16,12 @@ ORIGENES_PERMITIDOS = [
 
 # Tamaño máximo permitido para los DBC subidos
 TAMANO_MAXIMO_MB = 10
+
+
+# Motor de reglas: garantías (pólizas)
+PORCENTAJE_SERIEDAD = 0.01  # 1 % - Seriedad de Propuesta
+PORCENTAJE_CUMPLIMIENTO = 0.07  # 7 % - Cumplimiento de Contrato
+
+# Motor de reglas: alertas de plazo (días antes de la fecha de presentación)
+DIAS_ALERTA_CRITICA = 3
+DIAS_ALERTA_ADVERTENCIA = 7
