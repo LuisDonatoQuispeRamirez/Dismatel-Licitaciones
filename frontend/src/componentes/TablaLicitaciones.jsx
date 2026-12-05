@@ -25,7 +25,7 @@ export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral, 
       </p>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1150px] text-left text-sm">
+        <table className="w-full min-w-[960px] text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
               <th className="py-3 pr-3">CUCE / Código</th>
@@ -88,7 +88,7 @@ export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral, 
                 <td className="py-3">
                   <button
                     onClick={() => onVerDetalle(l.id)}
-                    className="whitespace-nowrap rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                    className="whitespace-nowrap rounded-lg bg-marca-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-marca-700"
                   >
                     Ver detalle
                   </button>

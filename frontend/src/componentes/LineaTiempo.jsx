@@ -1,7 +1,7 @@
 import { formatoFechaHora } from '../utilidades'
 
 const COLOR_PUNTO = {
-  registro: 'bg-indigo-600',
+  registro: 'bg-marca-600',
   etapa: 'bg-emerald-600',
   etiqueta: 'bg-amber-500',
 }

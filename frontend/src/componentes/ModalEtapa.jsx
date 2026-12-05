@@ -23,7 +23,7 @@ export default function ModalEtapa({ detalle, etapas, fechaRef, onCerrar, onGuar
   const pideAsignacion = destino === 'Asignados' && opcion?.tipo === 'Avanzar'
 
   const clase =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none'
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-marca-500 focus:outline-none'
 
   const guardar = async () => {
     if (comentario.trim().length < 5) {
@@ -141,7 +141,7 @@ export default function ModalEtapa({ detalle, etapas, fechaRef, onCerrar, onGuar
           <button
             onClick={guardar}
             disabled={guardando}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700 disabled:opacity-50"
           >
             {guardando ? 'Guardando…' : 'Confirmar cambio'}
           </button>

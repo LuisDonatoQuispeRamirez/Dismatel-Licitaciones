@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { obtenerAlertas, obtenerEtapas, obtenerLicitaciones } from './api'
+import BarraSuperior from './componentes/BarraSuperior'
+import MenuLateral from './componentes/MenuLateral'
 import ResumenEtapas from './componentes/ResumenEtapas'
 import FiltrosTabla from './componentes/FiltrosTabla'
 import TablaLicitaciones from './componentes/TablaLicitaciones'
-import IngestaDBC from './componentes/IngestaDBC'
 import PanelAlertas from './componentes/PanelAlertas'
+import IngestaDBC from './componentes/IngestaDBC'
 import VistaReglas from './componentes/VistaReglas'
 import DetalleLicitacion from './componentes/DetalleLicitacion'
 
@@ -19,6 +21,8 @@ const ORDENES = {
 
 export default function App() {
   const [vista, setVista] = useState('dashboard')
+  const [menuAbierto, setMenuAbierto] = useState(false)
+  const [alertasVisibles, setAlertasVisibles] = useState(true)
   const [licitaciones, setLicitaciones] = useState([])
   const [etapas, setEtapas] = useState([])
   const [cargando, setCargando] = useState(true)
@@ -26,8 +30,8 @@ export default function App() {
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
   const [aviso, setAviso] = useState('')
   const [alertas, setAlertas] = useState([])
-  const [detalleId, setDetalleId] = useState(null)
   const [fechaRef, setFechaRef] = useState(() => new Date().toLocaleDateString('en-CA'))
+  const [detalleId, setDetalleId] = useState(null)
 
   // Al abrir la página, pide los datos a la API
   useEffect(() => {
@@ -41,7 +45,7 @@ export default function App() {
       )
       .finally(() => setCargando(false))
   }, [])
-  
+
   // Las alertas se recalculan al cambiar la fecha de referencia o las licitaciones
   useEffect(() => {
     if (!fechaRef || error) return
@@ -52,11 +56,16 @@ export default function App() {
 
   const cambiarFiltro = (campo, valor) => setFiltros((previo) => ({ ...previo, [campo]: valor }))
 
-  // Vuelve a pedir la lista de licitaciones al servidor, por ejemplo después de registrar una nueva
+  // Vuelve a pedir la lista 
   const recargarLicitaciones = () =>
     obtenerLicitaciones()
       .then(setLicitaciones)
       .catch(() => {})
+
+  const seleccionarVista = (id) => {
+    setVista(id)
+    setMenuAbierto(false)
+  }
 
   const alRegistrar = (nueva) => {
     setLicitaciones((previas) => [nueva, ...previas])
@@ -78,70 +87,79 @@ export default function App() {
     return ORDENES[filtros.orden] ? lista.sort(ORDENES[filtros.orden]) : lista
   }, [licitaciones, filtros])
 
-  const claseTab = (activa) =>
-    `rounded-lg px-4 py-2 text-sm font-semibold transition ${
-      activa ? 'bg-white text-indigo-700 shadow-sm' : 'text-indigo-100 hover:bg-indigo-600'
-    }`
+  const listo = !cargando && !error
 
   return (
     <div className="min-h-screen">
-      <header className="bg-indigo-700 px-6 py-5 text-white">
-        <div className="mx-auto max-w-7xl">
-          <h1 className="text-xl font-bold">Gestión de Licitaciones</h1>
-          <p className="text-sm text-indigo-200">
-            Dismatel Bolivia S.R.L.
-          </p>
-          <nav className="mt-4 flex gap-2">
-            <button className={claseTab(vista === 'dashboard')} onClick={() => setVista('dashboard')}>
-              Dashboard
-            </button>
-            <button className={claseTab(vista === 'dbc')} onClick={() => setVista('dbc')}>
-              Cargar DBC (OCR)
-            </button>
-            <button className={claseTab(vista === 'reglas')} onClick={() => setVista('reglas')}>
-              Motor de reglas
-            </button>
-          </nav>
-        </div>
-      </header>
+      <BarraSuperior onAbrirMenu={() => setMenuAbierto(true)} />
+      <MenuLateral
+        abierto={menuAbierto}
+        vistaActual={vista}
+        onSeleccionar={seleccionarVista}
+        onCerrar={() => setMenuAbierto(false)}
+      />
 
-      <main className="mx-auto max-w-7xl px-6 py-6">
+      {/* Franja de etapas: justo debajo de la barra superior, solo en el Dashboard */}
+      {listo && vista === 'dashboard' && (
+        <ResumenEtapas
+          etapas={etapas}
+          licitaciones={licitaciones}
+          seleccionada={filtros.etapa}
+          onSeleccionar={(nombre) => cambiarFiltro('etapa', nombre)}
+        />
+      )}
+
+      <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
         {cargando && <p className="text-slate-500">Cargando datos…</p>}
 
         {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
 
-        {!cargando && !error && vista === 'dashboard' && (
-          <>
-            <PanelAlertas alertas={alertas} fechaRef={fechaRef} onCambiarFecha={setFechaRef} />
-            <ResumenEtapas
-              etapas={etapas}
-              licitaciones={licitaciones}
-              seleccionada={filtros.etapa}
-              onSeleccionar={(nombre) => cambiarFiltro('etapa', nombre)}
-            />
-            <FiltrosTabla
-              filtros={filtros}
-              etapas={etapas}
-              onCambiar={cambiarFiltro}
-              onLimpiar={() => setFiltros(FILTROS_INICIALES)}
-            />
-            <TablaLicitaciones
-              licitaciones={visibles}
-              etapas={etapas}
-              totalGeneral={licitaciones.length}
-              onVerDetalle={(id) => {
-                setDetalleId(id)
-                setVista('detalle')
-              }}
-            />
-          </>
+        {listo && vista === 'dashboard' && (
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+            <div className="min-w-0 flex-1">
+              {!alertasVisibles && (
+                <div className="mb-3 flex justify-end">
+                  <button
+                    onClick={() => setAlertasVisibles(true)}
+                    className="rounded-lg border border-marca-600 px-3 py-1.5 text-xs font-semibold text-marca-700 hover:bg-marca-50"
+                  >
+                    Mostrar alertas ({alertas.length})
+                  </button>
+                </div>
+              )}
+              <FiltrosTabla
+                filtros={filtros}
+                etapas={etapas}
+                onCambiar={cambiarFiltro}
+                onLimpiar={() => setFiltros(FILTROS_INICIALES)}
+              />
+              <TablaLicitaciones
+                licitaciones={visibles}
+                etapas={etapas}
+                totalGeneral={licitaciones.length}
+                onVerDetalle={(id) => {
+                  setDetalleId(id)
+                  setVista('detalle')
+                }}
+              />
+            </div>
+
+            {alertasVisibles && (
+              <PanelAlertas
+                alertas={alertas}
+                fechaRef={fechaRef}
+                onCambiarFecha={setFechaRef}
+                onOcultar={() => setAlertasVisibles(false)}
+              />
+            )}
+          </div>
         )}
 
-        {!cargando && !error && vista === 'dbc' && <IngestaDBC onRegistrada={alRegistrar} />}
+        {listo && vista === 'dbc' && <IngestaDBC onRegistrada={alRegistrar} />}
 
-        {!cargando && !error && vista === 'reglas' && <VistaReglas licitaciones={licitaciones} alertas={alertas} />}
-        
-        {!cargando && !error && vista === 'detalle' && (
+        {listo && vista === 'reglas' && <VistaReglas licitaciones={licitaciones} alertas={alertas} />}
+
+        {listo && vista === 'detalle' && (
           <DetalleLicitacion
             licitacionId={detalleId}
             etapas={etapas}
