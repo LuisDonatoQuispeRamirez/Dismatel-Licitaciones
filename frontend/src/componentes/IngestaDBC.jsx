@@ -98,7 +98,7 @@ export default function IngestaDBC({ onRegistrada }) {
             disabled={analizando}
             className="mt-3 text-sm font-medium text-marca-600 hover:underline disabled:opacity-50"
           >
-            O prueba con un DBC de ejemplo (sin subir archivo)
+            Simulación sin subir archivo
           </button>
 
           {analizando && (
