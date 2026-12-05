@@ -1,3 +1,5 @@
+import GarantiasPanel from './GarantiasPanel'
+
 function Insignia({ valor }) {
   if (valor === undefined) return null
   const pct = Math.round(valor * 100)
@@ -90,6 +92,10 @@ export default function FormularioLicitacion({
             />
           </Campo>
         </div>
+      </div>
+
+      <div className="mt-4">
+        <GarantiasPanel monto={Number(valores.monto_referencial)} tipo={valores.tipo} />
       </div>
 
       <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
