@@ -1,0 +1,86 @@
+import { useEffect, useMemo, useState } from 'react'
+import { obtenerEtapas, obtenerLicitaciones } from './api'
+import ResumenEtapas from './componentes/ResumenEtapas'
+import FiltrosTabla from './componentes/FiltrosTabla'
+import TablaLicitaciones from './componentes/TablaLicitaciones'
+
+const FILTROS_INICIALES = { busqueda: '', etapa: 'Todas', tipo: 'Todos', orden: 'defecto' }
+
+const ORDENES = {
+  'fecha-asc': (a, b) => a.fecha_presentacion.localeCompare(b.fecha_presentacion),
+  'fecha-desc': (a, b) => b.fecha_presentacion.localeCompare(a.fecha_presentacion),
+  'monto-desc': (a, b) => b.monto_referencial - a.monto_referencial,
+  'monto-asc': (a, b) => a.monto_referencial - b.monto_referencial,
+}
+
+export default function App() {
+  const [licitaciones, setLicitaciones] = useState([])
+  const [etapas, setEtapas] = useState([])
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState('')
+  const [filtros, setFiltros] = useState(FILTROS_INICIALES)
+
+  // Al abrir la página, pide los datos a la API
+  useEffect(() => {
+    Promise.all([obtenerEtapas(), obtenerLicitaciones()])
+      .then(([listaEtapas, listaLicitaciones]) => {
+        setEtapas(listaEtapas)
+        setLicitaciones(listaLicitaciones)
+      })
+      .catch(() =>
+        setError('No se pudo conectar con la API. Verifica que el servidor FastAPI esté corriendo en el puerto 8000.'),
+      )
+      .finally(() => setCargando(false))
+  }, [])
+
+  const cambiarFiltro = (campo, valor) => setFiltros((previo) => ({ ...previo, [campo]: valor }))
+
+  const visibles = useMemo(() => {
+    const texto = filtros.busqueda.trim().toLowerCase()
+    const lista = licitaciones.filter((l) => {
+      const coincideTexto =
+        !texto || `${l.cuce} ${l.objeto} ${l.entidad} ${l.vendedor ?? ''}`.toLowerCase().includes(texto)
+      const coincideEtapa = filtros.etapa === 'Todas' || l.etapa === filtros.etapa
+      const coincideTipo = filtros.tipo === 'Todos' || l.tipo === filtros.tipo
+      return coincideTexto && coincideEtapa && coincideTipo
+    })
+    return ORDENES[filtros.orden] ? lista.sort(ORDENES[filtros.orden]) : lista
+  }, [licitaciones, filtros])
+
+  return (
+    <div className="min-h-screen">
+      <header className="bg-indigo-700 px-6 py-5 text-white">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-xl font-bold">Gestión de Licitaciones</h1>
+          <p className="text-sm text-indigo-200">
+            Dismatel Bolivia S.R.L. · <span className="font-mono">v1.0.0</span>
+          </p>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-6 py-6">
+        {cargando && <p className="text-slate-500">Cargando datos…</p>}
+
+        {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
+
+        {!cargando && !error && (
+          <>
+            <ResumenEtapas
+              etapas={etapas}
+              licitaciones={licitaciones}
+              seleccionada={filtros.etapa}
+              onSeleccionar={(nombre) => cambiarFiltro('etapa', nombre)}
+            />
+            <FiltrosTabla
+              filtros={filtros}
+              etapas={etapas}
+              onCambiar={cambiarFiltro}
+              onLimpiar={() => setFiltros(FILTROS_INICIALES)}
+            />
+            <TablaLicitaciones licitaciones={visibles} etapas={etapas} totalGeneral={licitaciones.length} />
+          </>
+        )}
+      </main>
+    </div>
+  )
+}
