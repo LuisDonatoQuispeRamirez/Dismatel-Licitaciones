@@ -1,5 +1,5 @@
-// Dirección del servidor FastAPI (debe estar corriendo en otra terminal)
-const API_URL = 'http://127.0.0.1:8000/api'
+// En desarrollo (npm run dev) la API corre en otro puerto; ya publicada, está en el mismo sitio.
+const API_URL = import.meta.env.DEV ? 'http://127.0.0.1:8000/api' : '/api'
 
 async function pedir(ruta, opciones) {
   const respuesta = await fetch(`${API_URL}${ruta}`, opciones)
