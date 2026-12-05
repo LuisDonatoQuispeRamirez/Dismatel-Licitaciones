@@ -24,7 +24,7 @@ export default function VistaReglas({ licitaciones, alertas }) {
   const alertasLic = lic ? alertas.filter((a) => a.licitacion_id === lic.id) : []
 
   const clase =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none'
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-marca-500 focus:outline-none'
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -106,7 +106,7 @@ export default function VistaReglas({ licitaciones, alertas }) {
         <ul className="space-y-3">
           {REGLAS.map((r) => (
             <li key={r.codigo} className="flex gap-3 text-sm text-slate-600">
-              <span className="h-fit rounded bg-indigo-50 px-2 py-0.5 font-mono text-xs font-bold text-indigo-700">
+              <span className="h-fit rounded bg-marca-50 px-2 py-0.5 font-mono text-xs font-bold text-marca-700">
                 {r.codigo}
               </span>
               <span>{r.texto}</span>

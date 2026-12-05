@@ -1,6 +1,6 @@
 export default function FiltrosTabla({ filtros, etapas, onCambiar, onLimpiar }) {
   const clase =
-    'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none'
+    'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-marca-500 focus:outline-none'
 
   return (
     <div className="mb-4 flex flex-col gap-3 lg:flex-row">

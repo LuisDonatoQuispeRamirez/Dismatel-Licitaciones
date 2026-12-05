@@ -96,7 +96,7 @@ export default function IngestaDBC({ onRegistrada }) {
           <button
             onClick={usarEjemplo}
             disabled={analizando}
-            className="mt-3 text-sm font-medium text-indigo-600 hover:underline disabled:opacity-50"
+            className="mt-3 text-sm font-medium text-marca-600 hover:underline disabled:opacity-50"
           >
             O prueba con un DBC de ejemplo (sin subir archivo)
           </button>
@@ -105,11 +105,11 @@ export default function IngestaDBC({ onRegistrada }) {
             <div className="mt-4">
               <div className="mb-2 h-2 overflow-hidden rounded-full bg-slate-200">
                 <div
-                  className="h-full bg-indigo-600 transition-all duration-500"
+                  className="h-full bg-marca-600 transition-all duration-500"
                   style={{ width: `${((paso + 1) / PASOS.length) * 100}%` }}
                 />
               </div>
-              <p className="text-sm text-indigo-700">{PASOS[paso]}</p>
+              <p className="text-sm text-marca-700">{PASOS[paso]}</p>
             </div>
           )}
 

@@ -56,7 +56,7 @@ export default function DetalleLicitacion({ licitacionId, etapas, fechaRef, onVo
   if (error) {
     return (
       <div>
-        <button onClick={onVolver} className="mb-4 text-sm text-indigo-600 hover:underline">
+        <button onClick={onVolver} className="mb-4 text-sm text-marca-600 hover:underline">
           ← Volver al dashboard
         </button>
         <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>
@@ -72,13 +72,13 @@ export default function DetalleLicitacion({ licitacionId, etapas, fechaRef, onVo
 
   const estiloPaso = {
     hecha: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    actual: 'border-indigo-600 bg-indigo-600 text-white',
+    actual: 'border-marca-600 bg-marca-600 text-white',
     pendiente: 'border-slate-200 bg-white text-slate-400',
   }
 
   return (
     <div className="space-y-6">
-      <button onClick={onVolver} className="text-sm text-indigo-600 hover:underline">
+      <button onClick={onVolver} className="text-sm text-marca-600 hover:underline">
         ← Volver al dashboard
       </button>
 
@@ -128,7 +128,7 @@ export default function DetalleLicitacion({ licitacionId, etapas, fechaRef, onVo
           <button
             onClick={() => setModalAbierto(true)}
             disabled={cerrada}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            className="rounded-lg bg-marca-600 px-4 py-2 text-sm font-semibold text-white hover:bg-marca-700 disabled:cursor-not-allowed disabled:bg-slate-300"
           >
             {cerrada ? 'Proceso cerrado y archivado' : 'Cambiar etapa'}
           </button>
@@ -186,7 +186,7 @@ export default function DetalleLicitacion({ licitacionId, etapas, fechaRef, onVo
                 <button
                   onClick={() => modificarEtiqueta('agregar', etiquetaNueva)}
                   disabled={!etiquetaNueva}
-                  className="rounded-lg border border-indigo-600 px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 disabled:opacity-40"
+                  className="rounded-lg border border-marca-600 px-3 py-2 text-sm font-semibold text-marca-600 hover:bg-marca-50 disabled:opacity-40"
                 >
                   Agregar
                 </button>

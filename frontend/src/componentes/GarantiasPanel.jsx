@@ -34,8 +34,8 @@ export default function GarantiasPanel({ monto, tipo }) {
   const pct = (x) => `${Math.round(x * 100)} %`
 
   return (
-    <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
-      <h3 className="mb-3 text-sm font-semibold text-indigo-900">Pólizas de garantía calculadas</h3>
+    <div className="rounded-xl border border-marca-100 bg-marca-50 p-4">
+      <h3 className="mb-3 text-sm font-semibold text-marca-900">Pólizas de garantía calculadas</h3>
 
       {error && <p className="text-sm text-red-700">{error}</p>}
 
@@ -46,11 +46,11 @@ export default function GarantiasPanel({ monto, tipo }) {
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg bg-white p-3 shadow-sm">
               <p className="text-xs text-slate-500">Seriedad de Propuesta ({pct(g.porcentaje_seriedad)})</p>
-              <p className="text-lg font-bold text-indigo-700">{formatoBs(g.seriedad)}</p>
+              <p className="text-lg font-bold text-marca-700">{formatoBs(g.seriedad)}</p>
             </div>
             <div className="rounded-lg bg-white p-3 shadow-sm">
               <p className="text-xs text-slate-500">Cumplimiento de Contrato ({pct(g.porcentaje_cumplimiento)})</p>
-              <p className="text-lg font-bold text-indigo-700">{formatoBs(g.cumplimiento)}</p>
+              <p className="text-lg font-bold text-marca-700">{formatoBs(g.cumplimiento)}</p>
             </div>
             <div className="rounded-lg bg-white p-3 shadow-sm">
               <p className="text-xs text-slate-500">Total de garantías</p>

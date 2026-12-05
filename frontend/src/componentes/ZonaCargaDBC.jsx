@@ -31,7 +31,7 @@ export default function ZonaCargaDBC({ onArchivo, deshabilitado }) {
         }}
         className={`rounded-xl border-2 border-dashed p-8 text-center transition ${
           deshabilitado ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
-        } ${arrastrando ? 'border-indigo-500 bg-indigo-50' : 'border-slate-300 hover:bg-slate-50'}`}
+        } ${arrastrando ? 'border-marca-500 bg-marca-50' : 'border-slate-300 hover:bg-slate-50'}`}
       >
         <p className="text-sm font-medium text-slate-700">Arrastra el DBC en PDF aquí o haz clic para seleccionarlo</p>
         <p className="mt-1 text-xs text-slate-400">Solo archivos .pdf · máximo 10 MB</p>
