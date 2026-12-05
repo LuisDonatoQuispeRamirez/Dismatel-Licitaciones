@@ -29,3 +29,11 @@ export const ESTILO_SEVERIDAD = {
   advertencia: { caja: 'border-amber-200 bg-amber-50', etiqueta: 'bg-amber-500 text-white', texto: 'Advertencia' },
   info: { caja: 'border-sky-200 bg-sky-50', etiqueta: 'bg-sky-600 text-white', texto: 'Info' },
 }
+
+
+// "2026-12-05 09:30" -> "05/12/2026 09:30"
+export const formatoFechaHora = (f) => {
+  if (!f) return '—'
+  const [fecha, hora] = f.split(' ')
+  return `${formatoFecha(fecha)} ${hora ?? ''}`.trim()
+}

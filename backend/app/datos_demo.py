@@ -145,3 +145,50 @@ LICITACIONES = [
         "etiquetas": [],
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# Historial de trazabilidad inicial
+# ---------------------------------------------------------------------------
+from datetime import date, timedelta  # noqa: E402
+
+# Días respecto de la fecha de presentación en que ocurrió cada etapa (ficticio)
+DESFASE_DIAS = [-20, -19, -17, -1, 7, 12, 22, 32, 45]
+
+COMENTARIOS_INICIALES = {
+    "Nuevo": "Oportunidad registrada con el documento base adjunto.",
+    "Asignados": "Se asignó el ejecutivo responsable y se definió la prioridad.",
+    "En Proceso": "Se inició el análisis técnico y económico de la propuesta.",
+    "Presentado": "Propuesta técnica y económica entregada formalmente.",
+    "Ganada": "La propuesta fue mejor evaluada; se espera la adjudicación oficial.",
+    "Adjudicado": "Adjudicación oficial recibida; se inicia la formalización.",
+    "Finalizado": "Contrato firmado; entrega del bien o servicio en ejecución.",
+    "Cobranza": "Factura emitida; se gestiona el cobro y la devolución de garantías.",
+    "Cerrado": "Cobro confirmado y garantías devueltas; proceso archivado.",
+}
+
+
+def _historial_inicial(lic: dict) -> list[dict]:
+    indice_actual = next(i for i, e in enumerate(ETAPAS) if e["nombre"] == lic["etapa"])
+    base = date.fromisoformat(lic["fecha_presentacion"])
+    eventos = []
+    for i in range(indice_actual + 1):
+        etapa = ETAPAS[i]
+        eventos.append(
+            {
+                "fecha": f"{(base + timedelta(days=DESFASE_DIAS[i])).isoformat()} 09:30",
+                "tipo": "registro" if i == 0 else "etapa",
+                "descripcion": "Registro de la oportunidad"
+                if i == 0
+                else f"Cambio de etapa: {ETAPAS[i - 1]['nombre']} → {etapa['nombre']}",
+                "de_etapa": None if i == 0 else ETAPAS[i - 1]["nombre"],
+                "a_etapa": etapa["nombre"],
+                "comentario": COMENTARIOS_INICIALES[etapa["nombre"]],
+                "responsable": etapa["responsable"],
+            }
+        )
+    return eventos
+
+
+# id de licitación -> lista de eventos (en memoria)
+HISTORIAL = {lic["id"]: _historial_inicial(lic) for lic in LICITACIONES}

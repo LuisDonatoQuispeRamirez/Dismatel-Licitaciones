@@ -44,3 +44,16 @@ export const registrarLicitacion = (datos) =>
 export const obtenerAlertas = (hoy) => pedir(`/alertas?hoy=${hoy}`)
 
 export const obtenerGarantias = (monto, tipo) => pedir(`/reglas/garantias?monto=${monto}&tipo=${tipo}`)
+
+export const obtenerDetalle = (id, hoy) => pedir(`/licitaciones/${id}/detalle?hoy=${hoy}`)
+
+const enviarJSON = (datos) => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(datos),
+})
+
+export const cambiarEtapa = (id, datos, hoy) => pedir(`/licitaciones/${id}/etapa?hoy=${hoy}`, enviarJSON(datos))
+
+export const cambiarEtiqueta = (id, datos, hoy) =>
+  pedir(`/licitaciones/${id}/etiquetas?hoy=${hoy}`, enviarJSON(datos))

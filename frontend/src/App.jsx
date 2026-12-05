@@ -6,6 +6,7 @@ import TablaLicitaciones from './componentes/TablaLicitaciones'
 import IngestaDBC from './componentes/IngestaDBC'
 import PanelAlertas from './componentes/PanelAlertas'
 import VistaReglas from './componentes/VistaReglas'
+import DetalleLicitacion from './componentes/DetalleLicitacion'
 
 const FILTROS_INICIALES = { busqueda: '', etapa: 'Todas', tipo: 'Todos', orden: 'defecto' }
 
@@ -25,6 +26,7 @@ export default function App() {
   const [filtros, setFiltros] = useState(FILTROS_INICIALES)
   const [aviso, setAviso] = useState('')
   const [alertas, setAlertas] = useState([])
+  const [detalleId, setDetalleId] = useState(null)
   const [fechaRef, setFechaRef] = useState(() => new Date().toLocaleDateString('en-CA'))
 
   // Al abrir la página, pide los datos a la API
@@ -49,6 +51,12 @@ export default function App() {
   }, [fechaRef, licitaciones, error])
 
   const cambiarFiltro = (campo, valor) => setFiltros((previo) => ({ ...previo, [campo]: valor }))
+
+  // Vuelve a pedir la lista de licitaciones al servidor, por ejemplo después de registrar una nueva
+  const recargarLicitaciones = () =>
+    obtenerLicitaciones()
+      .then(setLicitaciones)
+      .catch(() => {})
 
   const alRegistrar = (nueva) => {
     setLicitaciones((previas) => [nueva, ...previas])
@@ -117,13 +125,31 @@ export default function App() {
               onCambiar={cambiarFiltro}
               onLimpiar={() => setFiltros(FILTROS_INICIALES)}
             />
-            <TablaLicitaciones licitaciones={visibles} etapas={etapas} totalGeneral={licitaciones.length} />
+            <TablaLicitaciones
+              licitaciones={visibles}
+              etapas={etapas}
+              totalGeneral={licitaciones.length}
+              onVerDetalle={(id) => {
+                setDetalleId(id)
+                setVista('detalle')
+              }}
+            />
           </>
         )}
 
         {!cargando && !error && vista === 'dbc' && <IngestaDBC onRegistrada={alRegistrar} />}
 
         {!cargando && !error && vista === 'reglas' && <VistaReglas licitaciones={licitaciones} alertas={alertas} />}
+        
+        {!cargando && !error && vista === 'detalle' && (
+          <DetalleLicitacion
+            licitacionId={detalleId}
+            etapas={etapas}
+            fechaRef={fechaRef}
+            onVolver={() => setVista('dashboard')}
+            onCambio={recargarLicitaciones}
+          />
+        )}
       </main>
 
       {aviso && (
