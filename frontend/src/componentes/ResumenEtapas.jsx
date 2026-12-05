@@ -17,7 +17,7 @@ export default function ResumenEtapas({ etapas, licitaciones, seleccionada, onSe
               onClick={() => onSeleccionar(activa ? 'Todas' : e.nombre)}
               title={`${e.descripcion} · Responsable: ${e.responsable}`}
               className={`rounded-xl border bg-white p-3 text-left shadow-sm transition hover:shadow-md ${
-                activa ? 'border-indigo-500 ring-2 ring-indigo-200' : 'border-slate-200'
+                activa ? 'border-marca-500 ring-2 ring-marca-200' : 'border-slate-200'
               }`}
             >
               <span className="text-xs text-slate-400">Etapa {e.numero}</span>

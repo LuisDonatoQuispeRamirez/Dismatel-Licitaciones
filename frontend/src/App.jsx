@@ -80,15 +80,15 @@ export default function App() {
 
   const claseTab = (activa) =>
     `rounded-lg px-4 py-2 text-sm font-semibold transition ${
-      activa ? 'bg-white text-indigo-700 shadow-sm' : 'text-indigo-100 hover:bg-indigo-600'
+      activa ? 'bg-white text-marca-700 shadow-sm' : 'text-marca-100 hover:bg-marca-600'
     }`
 
   return (
     <div className="min-h-screen">
-      <header className="bg-indigo-700 px-6 py-5 text-white">
+      <header className="bg-marca-700 px-6 py-5 text-white">
         <div className="mx-auto max-w-7xl">
           <h1 className="text-xl font-bold">Gestión de Licitaciones</h1>
-          <p className="text-sm text-indigo-200">
+          <p className="text-sm text-marca-200">
             Dismatel Bolivia S.R.L.
           </p>
           <nav className="mt-4 flex gap-2">
