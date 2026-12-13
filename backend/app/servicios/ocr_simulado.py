@@ -18,7 +18,7 @@ PLANTILLAS = [
         "modalidad": "Licitación Pública",
         "objeto": "Adquisición de equipamiento informático y licencias de software para unidades educativas",
         "entidad": "Gobierno Autónomo Municipal de Cochabamba",
-        "monto_referencial": 1260000.00,
+        "monto_referencial": 1120000.00,
         "fecha_presentacion": "2027-01-14",
     },
     {
@@ -27,7 +27,7 @@ PLANTILLAS = [
         "modalidad": "Apoyo Nacional a la Producción y Empleo (ANPE)",
         "objeto": "Provisión de repuestos e insumos de impresión para oficinas departamentales",
         "entidad": "Servicio Departamental de Salud Potosí",
-        "monto_referencial": 164200.00,
+        "monto_referencial": 128500.00,
         "fecha_presentacion": "2027-01-07",
     },
     {
@@ -36,7 +36,7 @@ PLANTILLAS = [
         "modalidad": "Licitación Pública",
         "objeto": "Servicio de mantenimiento y soporte de infraestructura de red y telecomunicaciones",
         "entidad": "Empresa Nacional de Telecomunicaciones",
-        "monto_referencial": 2150000.00,
+        "monto_referencial": 1350000.00,
         "fecha_presentacion": "2027-01-21",
     },
     {
@@ -45,7 +45,7 @@ PLANTILLAS = [
         "modalidad": "Solicitud de cotización",
         "objeto": "Provisión de servidores y equipos de seguridad perimetral para centro de datos",
         "entidad": "Banco Nacional de Bolivia S.A.",
-        "monto_referencial": 780000.00,
+        "monto_referencial": 560000.00,
         "fecha_presentacion": "2026-12-30",
     },
     {
@@ -54,7 +54,7 @@ PLANTILLAS = [
         "modalidad": "Solicitud de cotización",
         "objeto": "Adquisición de equipos de cómputo para laboratorios de ingeniería",
         "entidad": "Universidad Privada Altiplano",
-        "monto_referencial": 355000.00,
+        "monto_referencial": 265000.00,
         "fecha_presentacion": "2027-01-10",
     },
 ]

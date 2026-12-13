@@ -80,9 +80,6 @@ export default function BarraSuperior({
               )}
             </button>
           )}
-          <span className="hidden rounded-full bg-marca-50 px-3 py-1 text-xs font-semibold text-marca-700 sm:inline">
-            Prototipo
-          </span>
         </div>
       </div>
     </header>
