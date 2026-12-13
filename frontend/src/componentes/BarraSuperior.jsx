@@ -1,7 +1,8 @@
 import { LOGO_URL } from '../config'
 
 export default function BarraSuperior({
-  onAbrirMenu,
+  onAlternarMenu,
+  menuAbierto = true,
   mostrarCampana = false,
   alertasVisibles = true,
   totalAlertas = 0,
@@ -14,9 +15,10 @@ export default function BarraSuperior({
         {/* Izquierda: menú + título */}
         <div className="flex items-center gap-3">
           <button
-            onClick={onAbrirMenu}
-            aria-label="Abrir menú"
-            className="rounded-lg p-2 text-marca-700 hover:bg-marca-50"
+            onClick={onAlternarMenu}
+            aria-label={menuAbierto ? 'Ocultar menú' : 'Mostrar menú'}
+            title={menuAbierto ? 'Ocultar menú' : 'Mostrar menú'}
+            className="rounded-lg p-2 text-marca-700 transition-colors duration-150 hover:bg-marca-50"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
