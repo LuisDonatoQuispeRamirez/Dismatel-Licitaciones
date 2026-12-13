@@ -41,7 +41,7 @@ export default function FormularioLicitacion({
   const cambiar = (campo) => (e) => onCambiar(campo, e.target.value)
 
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
+    <div className="animate-aparecer rounded-2xl bg-white p-6 shadow-sm">
       <h2 className="mb-1 text-lg font-bold text-slate-800">2. Revisa y confirma los datos</h2>
       <p className="mb-4 text-sm text-slate-500">
         Los campos marcados con "Revisar" tienen baja confianza de lectura. Puedes corregirlos antes de registrar.

@@ -50,7 +50,11 @@ export default function PanelAlertas({ alertas, fechaRef, onCambiarFecha, onOcul
           {alertas.map((a, i) => {
             const estilo = ESTILO_SEVERIDAD[a.severidad]
             return (
-              <li key={`${a.licitacion_id}-${a.codigo}-${i}`} className={`rounded-lg border p-3 ${estilo.caja}`}>
+              <li
+                key={`${a.licitacion_id}-${a.codigo}-${i}`}
+                style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}
+                className={`animate-aparecer rounded-lg border p-3 ${estilo.caja}`}
+              >
                 <div className="mb-1 flex flex-wrap items-center gap-2">
                   <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${estilo.etiqueta}`}>
                     {estilo.texto}
