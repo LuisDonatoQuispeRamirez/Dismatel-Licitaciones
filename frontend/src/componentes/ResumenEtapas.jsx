@@ -17,15 +17,15 @@ export default function ResumenEtapas({ etapas, licitaciones, seleccionada, onSe
                 key={e.numero}
                 onClick={() => onSeleccionar(activa ? 'Todas' : e.nombre)}
                 title={`${e.descripcion} · Responsable: ${e.responsable}`}
-                className={`flex items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left transition hover:shadow-sm ${
+                className={`flex h-32 flex-col items-center justify-between rounded-xl border bg-white px-2 py-3 text-center transition duration-150 hover:-translate-y-0.5 hover:shadow-md ${
                   activa ? 'border-marca-600 ring-2 ring-marca-200' : 'border-slate-200'
                 }`}
               >
-                <span className="min-w-0">
-                  <span className="block text-[10px] text-slate-400">Etapa {e.numero}</span>
-                  <span className="block truncate text-sm font-semibold text-slate-800">{e.nombre}</span>
-                </span>
-                <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${ESTILO_ETAPA[e.nombre]}`}>
+                <span className="text-[10px] uppercase tracking-wide text-slate-400">Etapa {e.numero}</span>
+                <span className="text-sm font-semibold leading-tight text-slate-800">{e.nombre}</span>
+                <span
+                  className={`flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-sm font-bold ${ESTILO_ETAPA[e.nombre]}`}
+                >
                   {contar(e.nombre)}
                 </span>
               </button>

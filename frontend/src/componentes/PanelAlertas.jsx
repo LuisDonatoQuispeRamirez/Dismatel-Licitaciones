@@ -14,9 +14,20 @@ export default function PanelAlertas({ alertas, fechaRef, onCambiarFecha, onOcul
         </div>
         <button
           onClick={onOcultar}
-          className="rounded-lg border border-slate-300 px-2 py-1 text-xs text-slate-600 hover:bg-slate-50"
+          aria-label="Cerrar panel de alertas"
+          title="Cerrar"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors duration-150 hover:bg-red-600 hover:text-white"
         >
-          Ocultar
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
       </div>
 
