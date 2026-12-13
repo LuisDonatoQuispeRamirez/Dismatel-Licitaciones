@@ -21,7 +21,7 @@ const ORDENES = {
 
 export default function App() {
   const [vista, setVista] = useState('dashboard')
-  const [menuAbierto, setMenuAbierto] = useState(false)
+    const [menuAbierto, setMenuAbierto] = useState(() => window.innerWidth >= 1024)
   const [alertasVisibles, setAlertasVisibles] = useState(true)
   const [licitaciones, setLicitaciones] = useState([])
   const [etapas, setEtapas] = useState([])
@@ -64,7 +64,8 @@ export default function App() {
 
   const seleccionarVista = (id) => {
     setVista(id)
-    setMenuAbierto(false)
+    // En pantallas pequeñas el menú se cierra solo; en pantallas grandes se queda fijo
+    if (window.innerWidth < 1024) setMenuAbierto(false)
   }
 
   const alRegistrar = (nueva) => {
@@ -90,15 +91,7 @@ export default function App() {
   const listo = !cargando && !error
 
   return (
-    <div className="min-h-screen">
-      <BarraSuperior
-        onAbrirMenu={() => setMenuAbierto(true)}
-        mostrarCampana={listo && vista === 'dashboard'}
-        alertasVisibles={alertasVisibles}
-        totalAlertas={alertas.length}
-        hayCriticas={alertas.some((a) => a.severidad === 'critica')}
-        onAlternarAlertas={() => setAlertasVisibles((v) => !v)}
-      />
+    <div className="flex min-h-screen">
       <MenuLateral
         abierto={menuAbierto}
         vistaActual={vista}
@@ -106,66 +99,78 @@ export default function App() {
         onCerrar={() => setMenuAbierto(false)}
       />
 
-      {/* Franja de etapas: justo debajo de la barra superior, solo en el Dashboard */}
-      {listo && vista === 'dashboard' && (
-        <ResumenEtapas
-          etapas={etapas}
-          licitaciones={licitaciones}
-          seleccionada={filtros.etapa}
-          onSeleccionar={(nombre) => cambiarFiltro('etapa', nombre)}
+      <div className="min-w-0 flex-1">
+        <BarraSuperior
+          menuAbierto={menuAbierto}
+          onAlternarMenu={() => setMenuAbierto((v) => !v)}
+          mostrarCampana={listo && vista === 'dashboard'}
+          alertasVisibles={alertasVisibles}
+          totalAlertas={alertas.length}
+          hayCriticas={alertas.some((a) => a.severidad === 'critica')}
+          onAlternarAlertas={() => setAlertasVisibles((v) => !v)}
         />
-      )}
 
-      <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
-        {cargando && <p className="text-slate-500">Cargando datos…</p>}
-
-        {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-
+        {/* Franja de etapas: justo debajo de la barra superior, solo en el Dashboard */}
         {listo && vista === 'dashboard' && (
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-            <div className="min-w-0 flex-1">
-              <FiltrosTabla
-                filtros={filtros}
-                etapas={etapas}
-                onCambiar={cambiarFiltro}
-                onLimpiar={() => setFiltros(FILTROS_INICIALES)}
-              />
-              <TablaLicitaciones
-                licitaciones={visibles}
-                etapas={etapas}
-                totalGeneral={licitaciones.length}
-                onVerDetalle={(id) => {
-                  setDetalleId(id)
-                  setVista('detalle')
-                }}
-              />
-            </div>
-
-            {alertasVisibles && (
-              <PanelAlertas
-                alertas={alertas}
-                fechaRef={fechaRef}
-                onCambiarFecha={setFechaRef}
-                onOcultar={() => setAlertasVisibles(false)}
-              />
-            )}
-          </div>
-        )}
-
-        {listo && vista === 'dbc' && <IngestaDBC onRegistrada={alRegistrar} />}
-
-        {listo && vista === 'reglas' && <VistaReglas licitaciones={licitaciones} alertas={alertas} />}
-
-        {listo && vista === 'detalle' && (
-          <DetalleLicitacion
-            licitacionId={detalleId}
+          <ResumenEtapas
             etapas={etapas}
-            fechaRef={fechaRef}
-            onVolver={() => setVista('dashboard')}
-            onCambio={recargarLicitaciones}
+            licitaciones={licitaciones}
+            seleccionada={filtros.etapa}
+            onSeleccionar={(nombre) => cambiarFiltro('etapa', nombre)}
           />
         )}
-      </main>
+
+        <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
+          {cargando && <p className="text-slate-500">Cargando datos…</p>}
+
+          {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
+
+          {listo && vista === 'dashboard' && (
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+              <div className="min-w-0 flex-1">
+                <FiltrosTabla
+                  filtros={filtros}
+                  etapas={etapas}
+                  onCambiar={cambiarFiltro}
+                  onLimpiar={() => setFiltros(FILTROS_INICIALES)}
+                />
+                <TablaLicitaciones
+                  licitaciones={visibles}
+                  etapas={etapas}
+                  totalGeneral={licitaciones.length}
+                  onVerDetalle={(id) => {
+                    setDetalleId(id)
+                    setVista('detalle')
+                  }}
+                />
+              </div>
+
+              {alertasVisibles && (
+                <PanelAlertas
+                  alertas={alertas}
+                  fechaRef={fechaRef}
+                  onCambiarFecha={setFechaRef}
+                  onOcultar={() => setAlertasVisibles(false)}
+                />
+              )}
+            </div>
+          )}
+
+          {listo && vista === 'dbc' && <IngestaDBC onRegistrada={alRegistrar} />}
+
+          {listo && vista === 'reglas' && <VistaReglas licitaciones={licitaciones} alertas={alertas} />}
+
+          {listo && vista === 'detalle' && (
+            <DetalleLicitacion
+              licitacionId={detalleId}
+              etapas={etapas}
+              fechaRef={fechaRef}
+              onVolver={() => setVista('dashboard')}
+              onCambio={recargarLicitaciones}
+            />
+          )}
+        </main>
+      </div>
 
       {aviso && (
         <div className="fixed bottom-6 right-6 max-w-sm rounded-lg bg-slate-800 px-4 py-3 text-sm text-white shadow-lg">
