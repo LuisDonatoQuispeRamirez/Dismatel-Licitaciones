@@ -19,3 +19,102 @@ body {
   background-color: #f2f7f5;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+
+/* ---------- Animaciones ---------- */
+@theme {
+  --animate-aparecer: aparecer 0.35s ease-out backwards;
+  --animate-fundir: fundir 0.3s ease-out backwards;
+  --animate-escalar: escalar 0.2s ease-out backwards;
+  --animate-fondo: fondo 0.2s ease-out backwards;
+  --animate-pop: pop 0.3s ease-out backwards;
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fundir {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes escalar {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fondo {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(0.5);
+    }
+    70% {
+      transform: scale(1.15);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* Transiciones y efectos de interacción para toda la aplicación */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button:not(:disabled) {
+    transition-property: color, background-color, border-color, box-shadow, translate, scale, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+  button:not(:disabled):active {
+    scale: 0.97;
+  }
+
+  input,
+  select,
+  textarea {
+    transition:
+      border-color 150ms ease-out,
+      box-shadow 150ms ease-out;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-marca-500) 22%, transparent);
+  }
+}
+
+/* Respeta a quienes tienen activada la opción de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

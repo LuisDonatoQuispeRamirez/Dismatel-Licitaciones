@@ -120,7 +120,7 @@ export default function App() {
           />
         )}
 
-        <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
+        <main key={vista} className="animate-aparecer mx-auto max-w-[1600px] px-4 py-6 sm:px-6">
           {cargando && <p className="text-slate-500">Cargando datos…</p>}
 
           {error && <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
@@ -145,14 +145,21 @@ export default function App() {
                 />
               </div>
 
-              {alertasVisibles && (
+              <div
+                aria-hidden={!alertasVisibles}
+                className={`overflow-clip transition-all duration-300 ease-out lg:shrink-0 lg:self-stretch ${
+                  alertasVisibles
+                    ? 'max-h-[3000px] opacity-100 lg:w-80'
+                    : 'pointer-events-none -mt-6 max-h-0 opacity-0 lg:-ml-6 lg:mt-0 lg:max-h-none lg:w-0'
+                }`}
+              >
                 <PanelAlertas
                   alertas={alertas}
                   fechaRef={fechaRef}
                   onCambiarFecha={setFechaRef}
                   onOcultar={() => setAlertasVisibles(false)}
                 />
-              )}
+              </div>
             </div>
           )}
 
@@ -173,7 +180,7 @@ export default function App() {
       </div>
 
       {aviso && (
-        <div className="fixed bottom-6 right-6 max-w-sm rounded-lg bg-slate-800 px-4 py-3 text-sm text-white shadow-lg">
+        <div className="animate-aparecer fixed bottom-6 right-6 max-w-sm rounded-lg bg-slate-800 px-4 py-3 text-sm text-white shadow-lg">
           {aviso}
         </div>
       )}

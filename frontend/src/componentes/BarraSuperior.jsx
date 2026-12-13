@@ -73,7 +73,8 @@ export default function BarraSuperior({
               </svg>
               {totalAlertas > 0 && (
                 <span
-                  className={`absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold text-white ${
+                  key={totalAlertas}
+                  className={`animate-pop absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold text-white ${
                     hayCriticas ? 'bg-red-600' : 'bg-amber-500'
                   }`}
                 >

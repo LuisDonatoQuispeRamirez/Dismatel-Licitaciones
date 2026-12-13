@@ -117,7 +117,7 @@ export default function IngestaDBC({ onRegistrada }) {
         </div>
 
         {resultado && (
-          <div className="rounded-2xl bg-white p-6 shadow-sm">
+          <div className="animate-aparecer rounded-2xl bg-white p-6 shadow-sm">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-slate-700">Texto reconocido (simulado)</h3>
               <span className="rounded bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">
