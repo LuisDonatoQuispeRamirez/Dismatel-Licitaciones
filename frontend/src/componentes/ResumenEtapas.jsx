@@ -10,14 +10,15 @@ export default function ResumenEtapas({ etapas, licitaciones, seleccionada, onSe
           Etapas de las licitaciones
         </p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 xl:grid-cols-9">
-          {etapas.map((e) => {
+          {etapas.map((e, i) => {
             const activa = seleccionada === e.nombre
             return (
               <button
                 key={e.numero}
+                style={{ animationDelay: `${i * 40}ms` }}
                 onClick={() => onSeleccionar(activa ? 'Todas' : e.nombre)}
                 title={`${e.descripcion} · Responsable: ${e.responsable}`}
-                className={`flex h-32 flex-col items-center justify-between rounded-xl border bg-white px-2 py-3 text-center transition duration-150 hover:-translate-y-0.5 hover:shadow-md ${
+                className={`animate-aparecer flex h-32 flex-col items-center justify-between rounded-xl border bg-white px-2 py-3 text-center transition duration-150 hover:-translate-y-0.5 hover:shadow-md ${
                   activa ? 'border-marca-600 ring-2 ring-marca-200' : 'border-slate-200'
                 }`}
               >

@@ -39,8 +39,12 @@ export default function TablaLicitaciones({ licitaciones, etapas, totalGeneral, 
             </tr>
           </thead>
           <tbody>
-            {licitaciones.map((l) => (
-              <tr key={l.id} className="border-b border-slate-100 align-top hover:bg-slate-50">
+            {licitaciones.map((l, i) => (
+              <tr
+                key={l.id}
+                style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
+                className="animate-fundir border-b border-slate-100 align-top transition-colors hover:bg-slate-50"
+              >
                 <td className="py-3 pr-3">
                   <p className="font-mono text-xs text-slate-700">{l.cuce}</p>
                   <span
