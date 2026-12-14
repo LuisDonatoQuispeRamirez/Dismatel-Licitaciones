@@ -81,10 +81,10 @@ export default function MenuLateral({ abierto, vistaActual, onSeleccionar, onCer
                   key={o.id}
                   onClick={() => onSeleccionar(o.id)}
                   title={o.ayuda}
-                  className={`flex w-full items-center gap-3 rounded-lg border-l-4 px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 ${
                     activa
-                      ? 'border-marca-600 bg-marca-50 text-marca-700'
-                      : 'border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-marca-600 text-white shadow-sm hover:bg-marca-700'
+                      : 'text-slate-600 hover:bg-marca-50 hover:text-marca-700'
                   }`}
                 >
                   <Icono ruta={o.icono} />
