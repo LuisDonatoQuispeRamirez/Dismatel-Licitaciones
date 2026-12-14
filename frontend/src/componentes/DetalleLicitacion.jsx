@@ -4,6 +4,7 @@ import { ESTILO_ETAPA, ESTILO_SEVERIDAD, formatoBs, formatoFecha } from '../util
 import GarantiasPanel from './GarantiasPanel'
 import LineaTiempo from './LineaTiempo'
 import ModalEtapa from './ModalEtapa'
+import BotonVolver from './BotonVolver'
 
 const NOMBRE_PRIORIDAD = ['Sin asignar', 'Baja', 'Media', 'Alta']
 const GARANTIAS = ['Seriedad de Propuesta', 'Cumplimiento de Contrato', 'Funcionamiento de Maquinaria']
@@ -56,9 +57,9 @@ export default function DetalleLicitacion({ licitacionId, etapas, fechaRef, onVo
   if (error) {
     return (
       <div>
-        <button onClick={onVolver} className="mb-4 text-sm text-marca-600 hover:underline">
-          ← Volver al dashboard
-        </button>
+        <div className="mb-4">
+          <BotonVolver onClick={onVolver} />
+        </div>
         <p className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>
       </div>
     )
@@ -78,9 +79,9 @@ export default function DetalleLicitacion({ licitacionId, etapas, fechaRef, onVo
 
   return (
     <div className="space-y-6">
-      <button onClick={onVolver} className="text-sm text-marca-600 hover:underline">
-        ← Volver al dashboard
-      </button>
+      <div>
+        <BotonVolver onClick={onVolver} />
+      </div>
 
       {/* Encabezado */}
       <section className="rounded-2xl bg-white p-6 shadow-sm">
